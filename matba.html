@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demiro Elektrik ve Mühendislik - Matbaa (Reel) Kartvizit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #e2e8f0;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 16px 60px;
+            gap: 28px;
+        }
+
+        /* Standart Matbaa Kartvizit Oranı: 84mm x 52mm (~1.615) */
+        .print-card {
+            width: 100%;
+            max-width: 640px;
+            aspect-ratio: 84 / 52;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.32);
+            background: #070b12;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        /* Altın ve Mavi-Turkuaz Renk Tanımları */
+        .gold-text {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .cyan-text {
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 25%, #06b6d4 65%, #67e8f9 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .dual-border {
+            border: 2px solid transparent;
+            background-image:
+                linear-gradient(#070b12, #070b12),
+                linear-gradient(110deg, #bf953f 0%, #fcf6ba 28%, #06b6d4 72%, #22d3ee 100%);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+        }
+
+        /* Altın Renk Tanımları (Hamdi'deki gibi) */
+        .gold-text {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .gold-border {
+            border: 2px solid transparent;
+            background-image:
+                linear-gradient(#050505, #050505),
+                linear-gradient(135deg, #bf953f 0%, #fcf6ba 35%, #b38728 65%, #aa771c 100%);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+        }
+
+        .top-glow-bar {
+            height: 3px;
+            background: linear-gradient(90deg, #bf953f 0%, #fcf6ba 35%, #b38728 65%, #aa771c 100%);
+        }
+
+        .gold-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #bf953f, #fcf6ba);
+            box-shadow: 0 0 6px rgba(191, 149, 63, 0.7);
+            flex-shrink: 0;
+        }
+
+        /* Arka plan Hamdi'deki gibi derin siyah geçişli */
+        .bg-mesh-front {
+            background: radial-gradient(circle at center, #111111 0%, #000000 100%);
+        }
+
+        .bg-mesh-back {
+            background: radial-gradient(circle at center, #111111 0%, #000000 100%);
+        }
+
+        /* Yazdırma / Matbaa PDF Ayarları */
+        @media print {
+            @page {
+                size: 84mm 52mm;
+                margin: 0;
+            }
+
+            body {
+                background: #000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                gap: 0 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-wrapper {
+                gap: 0 !important;
+                width: 84mm !important;
+            }
+
+            .print-card {
+                width: 84mm !important;
+                height: 52mm !important;
+                max-width: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                page-break-after: always;
+                break-after: page;
+            }
+
+            /* Arka yüz PDF/Baskı taşmasını önlemek için milimetrik ölçeklendirme */
+            .print-back-content {
+                padding: 3.5mm 4.5mm 2.5mm !important;
+                gap: 2.5mm !important;
+            }
+
+            .print-back-grid {
+                gap: 2mm !important;
+            }
+
+            .print-back-title {
+                font-size: 5.2pt !important;
+                white-space: nowrap !important;
+            }
+
+            .print-back-name {
+                font-size: 8pt !important;
+                white-space: nowrap !important;
+            }
+
+            .print-back-tel {
+                font-size: 6pt !important;
+                white-space: nowrap !important;
+            }
+
+            .print-back-logo {
+                width: 10.5mm !important;
+                height: 10.5mm !important;
+            }
+
+            .print-back-services {
+                gap: 1.2mm !important;
+            }
+
+            .print-back-services p {
+                font-size: 4.8pt !important;
+                line-height: 1.25 !important;
+                letter-spacing: 0.02em !important;
+                white-space: nowrap !important;
+            }
+
+            .print-back-footer {
+                padding: 1.5mm 4mm !important;
+            }
+
+            .print-back-footer p,
+            .print-back-footer i {
+                font-size: 5.5pt !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Üst Bilgi ve Yazdır Butonu -->
+    <div class="no-print w-full max-w-[640px] flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-md border border-slate-200">
+        <div>
+            <h1 class="text-base sm:text-lg font-black text-slate-900 uppercase tracking-tight">
+                Matbaa (Reel) Kartvizit Tasarımı
+            </h1>
+            <p class="text-xs text-slate-500 font-medium">
+                Standart baskı ölçüsü: <strong>84 × 52 mm</strong> • İki kişi tek kartta
+            </p>
+        </div>
+        <button onclick="window.print()"
+            class="bg-slate-900 hover:bg-slate-800 text-[#fcf6ba] border border-[#bf953f]/50 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase inline-flex items-center gap-2 shadow transition-all cursor-pointer">
+            <i class="fa-solid fa-print text-[#bf953f]"></i>
+            <span>Yazdır / PDF Kaydet</span>
+        </button>
+    </div>
+
+    <div class="print-wrapper w-full max-w-[640px] flex flex-col items-center gap-8">
+
+        <!-- ========================================================================= -->
+        <!-- ÖN YÜZ (ORTAK ALTIN LOGO - HAMDİ TEMASI)                                  -->
+        <!-- ========================================================================= -->
+        <div class="w-full flex flex-col gap-2">
+            <span class="no-print text-[11px] font-bold uppercase tracking-widest text-slate-500 pl-1">
+                1. Yüz — Ön Yüz (Logo)
+            </span>
+
+            <div class="print-card gold-border">
+                <div class="w-full h-full bg-mesh-front flex flex-col justify-between p-6 sm:p-8 relative">
+                    <!-- İnce köşe çizgileri -->
+                    <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-[#bf953f]/70 rounded-tl-md"></div>
+                    <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-[#fcf6ba]/60 rounded-br-md"></div>
+
+                    <!-- Orta Logo Alanı -->
+                    <div class="flex-1 flex flex-col items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="62 68 855 284" class="w-[88%] h-auto max-h-[175px]" overflow="visible">
+                            <defs>
+                                <linearGradient id="goldSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e2e8f0" />
+                                    <stop offset="35%" stop-color="#94a3b8" />
+                                    <stop offset="65%" stop-color="#cbd5e1" />
+                                    <stop offset="100%" stop-color="#64748b" />
+                                </linearGradient>
+                                <linearGradient id="goldBolt" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#bf953f" />
+                                    <stop offset="25%" stop-color="#fcf6ba" />
+                                    <stop offset="50%" stop-color="#b38728" />
+                                    <stop offset="75%" stop-color="#fbf5b7" />
+                                    <stop offset="100%" stop-color="#aa771c" />
+                                </linearGradient>
+                                <linearGradient id="goldTitle" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#bf953f" />
+                                    <stop offset="22%" stop-color="#fcf6ba" />
+                                    <stop offset="48%" stop-color="#b38728" />
+                                    <stop offset="75%" stop-color="#fbf5b7" />
+                                    <stop offset="100%" stop-color="#aa771c" />
+                                </linearGradient>
+                                <linearGradient id="goldSub" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#f8fafc" />
+                                    <stop offset="100%" stop-color="#94a3b8" />
+                                </linearGradient>
+                                <filter id="goldShadow" x="-15%" y="-15%" width="130%" height="130%">
+                                    <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.85"/>
+                                </filter>
+                            </defs>
+
+                            <g transform="translate(210, 210)" filter="url(#goldShadow)">
+                                <g fill="url(#goldSilver)" stroke="#1e293b" stroke-width="1.5">
+                                    <path d="M -112 -18 L -130 -22 L -126 -42 L -108 -39 A 112 112 0 0 1 -98 -61 L -113 -72 L -101 -89 L -86 -78 A 112 112 0 0 1 -68 -95 L -77 -111 L -59 -121 L -50 -105 A 112 112 0 0 1 -28 -113 L -31 -131 L -11 -134 L -8 -116 L -8 -92 A 92 92 0 0 0 -92 -18 Z" />
+                                    <path d="M 112 18 L 130 22 L 126 42 L 108 39 A 112 112 0 0 1 98 61 L 113 72 L 101 89 L 86 78 A 112 112 0 0 1 68 95 L 77 111 L 59 121 L 50 105 A 112 112 0 0 1 28 113 L 31 131 L 11 134 L 8 116 L 8 92 A 92 92 0 0 0 92 18 Z" />
+                                </g>
+                                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M 0 -92 L 0 -132" stroke="#b38728" stroke-width="5"/>
+                                    <circle cx="0" cy="-138" r="6" fill="#050505" stroke="#bf953f" stroke-width="3.5"/>
+                                    <path d="M 92 0 L 132 0" stroke="#bf953f" stroke-width="5"/>
+                                    <circle cx="138" cy="0" r="6" fill="#050505" stroke="#fcf6ba" stroke-width="3.5"/>
+                                    <path d="M 0 92 L 0 132" stroke="#bf953f" stroke-width="5"/>
+                                    <circle cx="0" cy="138" r="6" fill="#050505" stroke="#fcf6ba" stroke-width="3.5"/>
+                                    <path d="M -92 0 L -132 0" stroke="#78350f" stroke-width="5"/>
+                                    <circle cx="-138" cy="0" r="6" fill="#050505" stroke="#aa771c" stroke-width="3.5"/>
+                                </g>
+                                <path d="M -82 -15 A 83 83 0 0 1 -15 -82" fill="none" stroke="#b38728" stroke-width="6"/>
+                                <path d="M 15 -82 A 83 83 0 0 1 82 -15" fill="none" stroke="#bf953f" stroke-width="6"/>
+                                <path d="M 82 15 A 83 83 0 0 1 15 82" fill="none" stroke="#fcf6ba" stroke-width="6"/>
+                                <path d="M -15 82 A 83 83 0 0 1 -82 15" fill="none" stroke="#aa771c" stroke-width="6"/>
+                                <g>
+                                    <path d="M -52 -66 L -8 -66 C 18 -66 36 -56 47 -41 L 24 -22 C 16 -34 4 -40 -12 -40 L -26 -40 L -26 24 L -52 46 Z" fill="url(#goldSilver)" stroke="#050505" stroke-width="2"/>
+                                    <path d="M 59 -16 C 63 -7 65 2 65 12 C 65 52 34 74 -8 74 L -48 74 L -24 52 L -10 52 C 18 52 38 38 38 12 C 38 6 37 1 35 -4 Z" fill="url(#goldSilver)" stroke="#050505" stroke-width="2"/>
+                                </g>
+                                <g>
+                                    <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="#050505" stroke="#050505" stroke-width="10" stroke-linejoin="round"/>
+                                    <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="url(#goldBolt)" stroke="#fcf6ba" stroke-width="1.5" stroke-linejoin="round"/>
+                                </g>
+                            </g>
+
+                            <g transform="translate(380, 225)" filter="url(#goldShadow)">
+                                <text x="0" y="0" font-family="'Montserrat', sans-serif" font-weight="800" font-size="112" letter-spacing="4" fill="url(#goldTitle)">
+                                    DEMİRO
+                                </text>
+                                <text x="4" y="48" font-family="'Montserrat', sans-serif" font-weight="600" font-size="31.5" letter-spacing="2.8" fill="url(#goldSub)">
+                                    ELEKTRİK ve MÜHENDİSLİK
+                                </text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Alt Slogan -->
+                    <div class="flex flex-col items-center gap-1.5">
+                        <div class="w-full h-[1px] opacity-55" style="background: linear-gradient(90deg, transparent, #bf953f, #fcf6ba, #aa771c, transparent);"></div>
+                        <p class="text-[8px] sm:text-[9.5px] font-extrabold tracking-[0.38em] text-gray-400 uppercase text-center">
+                            USTALIK &bull; MÜHENDİSLİK &bull; GÜVENLİ ENERJİ
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- ARKA YÜZ (BÖLMESİZ, TEK PARÇA, ALTIN GEÇİŞLİ)                             -->
+        <!-- ========================================================================= -->
+        <div class="w-full flex flex-col gap-2">
+            <span class="no-print text-[11px] font-bold uppercase tracking-widest text-slate-500 pl-1">
+                2. Yüz — Arka Yüz (İletişim &amp; Hizmetler)
+            </span>
+
+            <div class="print-card gold-border">
+                <div class="w-full h-full bg-mesh-back flex flex-col justify-between">
+                    <!-- Üst ince altın şerit -->
+                    <div class="top-glow-bar w-full"></div>
+
+                    <!-- Sade, Lüks ve Ferah İçerik Alanı -->
+                    <div class="print-back-content flex-1 flex flex-col justify-center gap-4 sm:gap-5 px-6 sm:px-9 py-4 sm:py-5">
+
+                        <!-- ÜST: GÖRSELDEKİ GİBİ 3'LÜ SİMETRİK (SOL İSİM - ORTA LOGO - SAĞ İSİM) -->
+                        <div class="print-back-grid grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-5">
+                            <!-- Hamdi Demiro -->
+                            <div class="flex flex-col items-center text-center">
+                                <p class="print-back-title text-[7px] sm:text-[9px] font-semibold text-gray-300 tracking-[0.08em]">
+                                    Elektrik Tesisatı Ustası
+                                </p>
+                                <h2 class="print-back-name text-xs sm:text-[17px] font-black gold-text uppercase tracking-tight leading-tight mt-0.5 whitespace-nowrap">
+                                    HAMDİ DEMİRO
+                                </h2>
+                                <span class="print-back-tel text-[9px] sm:text-[12px] font-bold text-[#fcf6ba]/90 tracking-wide mt-0.5 whitespace-nowrap">
+                                    Tel: 0534 279 15 33
+                                </span>
+                            </div>
+
+                            <!-- Orta Altın Logo -->
+                            <div class="flex items-center justify-center flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="70 70 280 280" class="print-back-logo w-12 h-12 sm:w-16 sm:h-16" overflow="visible">
+                                    <defs>
+                                        <linearGradient id="midSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#e2e8f0" />
+                                            <stop offset="50%" stop-color="#94a3b8" />
+                                            <stop offset="100%" stop-color="#64748b" />
+                                        </linearGradient>
+                                        <linearGradient id="midGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#bf953f" />
+                                            <stop offset="35%" stop-color="#fcf6ba" />
+                                            <stop offset="70%" stop-color="#b38728" />
+                                            <stop offset="100%" stop-color="#aa771c" />
+                                        </linearGradient>
+                                    </defs>
+                                    <g transform="translate(210, 210)">
+                                        <g fill="url(#midSilver)" stroke="#1e293b" stroke-width="1.5">
+                                            <path d="M -112 -18 L -130 -22 L -126 -42 L -108 -39 A 112 112 0 0 1 -98 -61 L -113 -72 L -101 -89 L -86 -78 A 112 112 0 0 1 -68 -95 L -77 -111 L -59 -121 L -50 -105 A 112 112 0 0 1 -28 -113 L -31 -131 L -11 -134 L -8 -116 L -8 -92 A 92 92 0 0 0 -92 -18 Z" />
+                                            <path d="M 112 18 L 130 22 L 126 42 L 108 39 A 112 112 0 0 1 98 61 L 113 72 L 101 89 L 86 78 A 112 112 0 0 1 68 95 L 77 111 L 59 121 L 50 105 A 112 112 0 0 1 28 113 L 31 131 L 11 134 L 8 116 L 8 92 A 92 92 0 0 0 92 18 Z" />
+                                        </g>
+                                        <path d="M -82 -15 A 83 83 0 0 1 -15 -82" fill="none" stroke="#b38728" stroke-width="6"/>
+                                        <path d="M 15 -82 A 83 83 0 0 1 82 -15" fill="none" stroke="#bf953f" stroke-width="6"/>
+                                        <path d="M 82 15 A 83 83 0 0 1 15 82" fill="none" stroke="#fcf6ba" stroke-width="6"/>
+                                        <path d="M -15 82 A 83 83 0 0 1 -82 15" fill="none" stroke="#aa771c" stroke-width="6"/>
+                                        <path d="M -52 -66 L -8 -66 C 18 -66 36 -56 47 -41 L 24 -22 C 16 -34 4 -40 -12 -40 L -26 -40 L -26 24 L -52 46 Z" fill="url(#midSilver)" stroke="#050505" stroke-width="2"/>
+                                        <path d="M 59 -16 C 63 -7 65 2 65 12 C 65 52 34 74 -8 74 L -48 74 L -24 52 L -10 52 C 18 52 38 38 38 12 C 38 6 37 1 35 -4 Z" fill="url(#midSilver)" stroke="#050505" stroke-width="2"/>
+                                        <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="#050505" stroke="#050505" stroke-width="10" stroke-linejoin="round"/>
+                                        <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="url(#midGold)" stroke="#fcf6ba" stroke-width="1.5" stroke-linejoin="round"/>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- Nurullah Demiro -->
+                            <div class="flex flex-col items-center text-center">
+                                <p class="print-back-title text-[7px] sm:text-[9px] font-semibold text-gray-300 tracking-[0.06em]">
+                                    Elektrik-Elektronik Müh.
+                                </p>
+                                <h2 class="print-back-name text-xs sm:text-[17px] font-black gold-text uppercase tracking-tight leading-tight mt-0.5 whitespace-nowrap">
+                                    NURULLAH DEMİRO
+                                </h2>
+                                <span class="print-back-tel text-[9px] sm:text-[12px] font-bold text-[#fcf6ba]/90 tracking-wide mt-0.5 whitespace-nowrap">
+                                    Tel: 0545 763 93 71
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- ORTA: BOYDAN BOYA İNCE ALTIN ÇİZGİ -->
+                        <div class="w-full h-[1px]" style="background: linear-gradient(90deg, transparent, #bf953f 20%, #fcf6ba 50%, #aa771c 80%, transparent);"></div>
+
+                        <!-- ALT: SADE, DÜZENLİ HİZMET SATIRLARI -->
+                        <div class="print-back-services flex flex-col items-center text-center gap-1.5">
+                            <p class="text-[8px] sm:text-[10.5px] text-gray-200 font-semibold uppercase tracking-[0.06em] leading-snug">
+                                Tesisat Kurulumu &bull; Aydınlatma &amp; Pano &bull; Tamirat &amp; Montaj
+                            </p>
+                            <p class="text-[8px] sm:text-[10.5px] text-[#fcf6ba]/90 font-semibold uppercase tracking-[0.06em] leading-snug">
+                                Proje &amp; Ruhsat Çizimi &bull; TEDAŞ Abonelik Takip &bull; Topraklama Ölçüm
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Alt Ortak Adres Şeridi -->
+                    <div class="print-back-footer px-5 py-2 sm:py-2.5 bg-black/80 border-t border-[#bf953f]/25 flex items-center justify-center gap-2 text-center">
+                        <i class="fa-solid fa-location-dot text-[9px] sm:text-[11px] text-[#fcf6ba]"></i>
+                        <p class="text-[7px] sm:text-[9px] text-gray-300 font-semibold uppercase tracking-[0.14em]">
+                            Çarşamba / SAMSUN
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
